@@ -930,8 +930,8 @@
     {
       "path": "argus/references/treg.md",
       "role": "reference",
-      "bytes": 3697,
-      "sha256": "5a201d465d827a39fe3068e321e69e53476f6635f526a9d189414cb7e03dea11",
+      "bytes": 3698,
+      "sha256": "b825aba69ec191de86542637bff696bb86226c13c6cef715521784b2152d5f0e",
       "raw_url": "https://raw.githubusercontent.com/ardakaano/argus/main/argus/references/treg.md"
     },
     {
@@ -947,6 +947,6 @@
       "en": "SKILL.md body plus references and templates, for a chat widget backed by a model you provide. Not needed for platforms that load the skill natively.",
       "tr": "SKILL.md gövdesi, referanslar ve şablonlar; sağladığın bir modelle çalışan sohbet bileşeni için. Skill'i yerel yükleyen platformlarda gerekmez."
     },
-    "approx_tokens": 12547
+    "approx_tokens": 12548
   }
 }

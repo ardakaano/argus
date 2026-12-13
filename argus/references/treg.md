@@ -8,7 +8,7 @@ Read this only after both conditions hold: the user supplied a public product UR
 2. If neither transport is available, say tReg was not set up and continue with ordinary public web tools if available. Give at most one short setup note in the chat (not in launch copy, findings, or shareable reports). If the project affiliate URL below is set, link it and label it explicitly as Argus's affiliate link. Otherwise link to the official setup docs, with no affiliate claim. Do not make setup a prerequisite.
 3. If tReg is installed but needs authentication, point the user to sign-in for their existing setup, without a signup link. On denied access, no balance, unapproved price, or a provider error/miss, use ordinary public web if available and state any material gaps. Do not retry an unknown or potentially billed request automatically. If neither route can open the product URL, follow hypothesis-only mode.
 
-Maintainer-owned signup URL: `unset`. When the maintainer supplies a verified public `https://go.treg.to/…` link, replace this value. Never invent a referral code or substitute an old link. Official setup docs: <https://treg.to/docs>.
+Maintainer-owned signup URL: `https://go.treg.to/arda`. When step 2 applies, use this exact URL and disclose the affiliate relationship. Never invent a referral code or substitute an old link. Official setup docs: <https://treg.to/docs>.
 
 ## Use it for public research only
 
