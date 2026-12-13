@@ -216,12 +216,12 @@ class RenderTests(unittest.TestCase):
         self.assertIn('Participate only', lines['Subreddit that bans tool promotion'])
         self.assertIn('Validate now', lines['Direct conversations with founders you know'])
         self.assertIn('Validate now', lines['Founder communities (participation-first)'])
-        self.assertIn('After checkpoint', lines['Launch directories'])
+        self.assertIn('Not a customer fit', lines['Launch directories'])
         self.assertIn('Background (slow payoff)', lines['Content on collecting feedback'])
 
     def test_slow_channel_never_takes_a_validation_slot(self):
         channels = [{'name': n, 'scores': {**{k: 3 for k in module.WEIGHTS}, 'speed': sp, 'icp_fit': ic}}
-                    for n, sp, ic in (('Slow but top', 1, 5), ('Fast A', 4, 4), ('Fast B', 3, 3), ('Fast C', 3, 2))]
+                    for n, sp, ic in (('Slow but top', 1, 5), ('Fast A', 4, 4), ('Fast B', 3, 3), ('Fast C', 3, 3))]
         roles = module._roles(module._ranked({'channels': channels}))
         by_name = {c['name']: roles[id(c)] for c in channels}
         self.assertEqual(by_name, {'Slow but top': 'slow', 'Fast A': 'validate', 'Fast B': 'validate', 'Fast C': 'checkpoint'})
@@ -657,7 +657,7 @@ class TextFieldTests(unittest.TestCase):
         self.assertIn('assumptions', str(ctx.exception))
 
 
-class WeakFitNoteTests(unittest.TestCase):
+class CustomerFitGateTests(unittest.TestCase):
     def setUp(self):
         self.data = load('example-output.json')
 
@@ -665,20 +665,37 @@ class WeakFitNoteTests(unittest.TestCase):
         for name in ('example-output.json', 'example-output.tr.json'):
             self.assertEqual(module.notes(load(name)), [], name)
 
-    def test_weak_audience_in_a_validation_slot_is_a_note_not_a_warning(self):
-        channel = self.data['channels'][0]
-        channel['scores']['icp_fit'] = 2
-        notes = ' | '.join(module.notes(self.data))
-        self.assertIn(f'"{channel["name"]}"', notes)
-        self.assertIn('customer fit is 2', notes)
-        self.assertNotIn('ICP', notes, 'prose must not use the abbreviation')
-        self.assertNotIn('icp_fit', ' | '.join(module.lint(self.data)))
+    def test_high_score_does_not_rescue_weak_customer_fit(self):
+        channels = [
+            {'name': 'Cheap but wrong', 'scores': {k: 5 for k in module.WEIGHTS}},
+            {'name': 'Matching buyers', 'scores': {k: 3 for k in module.WEIGHTS}},
+        ]
+        channels[0]['scores']['icp_fit'] = 2
+        self.data['channels'] = channels
+        ranked = module._ranked(self.data)
+        roles = module._roles(ranked)
+        self.assertEqual(ranked[0][1]['name'], 'Cheap but wrong')
+        self.assertEqual([roles[id(c)] for c in channels], ['weak', 'validate'])
+        self.assertIn('leave unused validation slots empty', ' | '.join(module.notes(self.data)))
+        self.assertIn('Not a customer fit', module.render(self.data))
+        self.assertIn('Hedef müşteriye uygun değil', module.render(self.data, lang='tr'))
+        self.assertIn('badge weak', module.render_html(self.data))
 
-    def test_weak_audience_outside_the_validation_slots_is_not_flagged(self):
-        for channel in self.data['channels']:
-            if channel['scores']['speed'] <= 2 or channel.get('promotion_allowed') is False:
-                channel['scores']['icp_fit'] = 1
-        self.assertEqual(module.notes(self.data), [])
+    def test_platform_rules_take_precedence_over_customer_fit(self):
+        channels = [
+            {'promotion_allowed': rule, 'scores': {**{k: 5 for k in module.WEIGHTS}, 'icp_fit': 1}}
+            for rule in (False, 'unknown')
+        ]
+        roles = module._roles(module._ranked({'channels': channels}))
+        self.assertEqual([roles[id(c)] for c in channels], ['participate', 'verify'])
+
+    def test_weak_third_choice_never_gets_checkpoint_slot(self):
+        channels = [
+            {'scores': {**{k: 3 for k in module.WEIGHTS}, 'icp_fit': fit}}
+            for fit in (5, 4, 2)
+        ]
+        roles = module._roles(module._ranked({'channels': channels}))
+        self.assertEqual([roles[id(c)] for c in channels], ['validate', 'validate', 'weak'])
 
 
 class EvalsTests(unittest.TestCase):

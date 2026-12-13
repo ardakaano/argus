@@ -818,8 +818,8 @@
     {
       "path": "argus/SKILL.md",
       "role": "instructions",
-      "bytes": 18931,
-      "sha256": "c4abd02666754dca15948787a6109f9d8419d312f6f6d7f3b71af4caf4bcd304",
+      "bytes": 18860,
+      "sha256": "5377a4a0db1da7808036babf93781b0904f8ef17c953f63c201ba873d2c0c926",
       "raw_url": "https://raw.githubusercontent.com/ardakaano/argus/main/argus/SKILL.md"
     },
     {
@@ -860,22 +860,22 @@
     {
       "path": "argus/examples/example-report.html",
       "role": "example",
-      "bytes": 20270,
-      "sha256": "00a57efad4e78f99c4381a756de9aabbc9405291a05f9480cd2091cc13bedea4",
+      "bytes": 20285,
+      "sha256": "a857399e0c02db0216149db8103991bf551fd67d5d4918293b9816503e7b5076",
       "raw_url": "https://raw.githubusercontent.com/ardakaano/argus/main/argus/examples/example-report.html"
     },
     {
       "path": "argus/examples/example-report.md",
       "role": "example",
-      "bytes": 8411,
-      "sha256": "62cbe9131068e80f4c445148469a11fa5f850b67ec017aeed4626a0d8a0f2f59",
+      "bytes": 8413,
+      "sha256": "c1b5e3dbf05d99b9f6449679e2ab6ab404562b70ab00a64b9d265430da8b7cd6",
       "raw_url": "https://raw.githubusercontent.com/ardakaano/argus/main/argus/examples/example-report.md"
     },
     {
       "path": "argus/examples/example-report.tr.html",
       "role": "example",
-      "bytes": 16634,
-      "sha256": "1ba0a3e978e1a379aa073120ce3301d578f33e6157845b3e825a9d41dab6f767",
+      "bytes": 16646,
+      "sha256": "0364e1d55ab660e696e0859ef32543b4461a54d7db553d2fbb2570918fe54b74",
       "raw_url": "https://raw.githubusercontent.com/ardakaano/argus/main/argus/examples/example-report.tr.html"
     },
     {
@@ -895,8 +895,8 @@
     {
       "path": "argus/references/experiments.md",
       "role": "reference",
-      "bytes": 3332,
-      "sha256": "37c7c1c9efb9b9e2811a1c66c65c74b6434f57ce9de51c480a41131991fe2c5c",
+      "bytes": 4105,
+      "sha256": "37cc6782fafa22a26c21f880c3b6971a6ac7d4b4cb2d2f4adb1304170aca52c0",
       "raw_url": "https://raw.githubusercontent.com/ardakaano/argus/main/argus/references/experiments.md"
     },
     {
@@ -909,22 +909,22 @@
     {
       "path": "argus/references/report-format.md",
       "role": "reference",
-      "bytes": 5273,
-      "sha256": "d29b99a6bda19eb63f346bbf3f04933fe960fee2e004e987d068de137522125e",
+      "bytes": 5376,
+      "sha256": "f0215cff02ff9a7e60c50e1e9e0125761f684d6c6bf6646f66b980bfc2a37b03",
       "raw_url": "https://raw.githubusercontent.com/ardakaano/argus/main/argus/references/report-format.md"
     },
     {
       "path": "argus/references/research.md",
       "role": "reference",
-      "bytes": 4199,
-      "sha256": "cc2a7e7c8c54365b0f76494d90ffb729ba960cb2b3b8a53c644a4311fdd70c40",
+      "bytes": 4980,
+      "sha256": "6fb3dc85f5ac287669ff7e357944e1fbae2e8f16d00d1f65200e3ea9177c60dd",
       "raw_url": "https://raw.githubusercontent.com/ardakaano/argus/main/argus/references/research.md"
     },
     {
       "path": "argus/references/scoring.md",
       "role": "reference",
-      "bytes": 3110,
-      "sha256": "1de0dceeccf621a8ce724fdede6c2945181daa2e1175e4f2c91438e1136aea5f",
+      "bytes": 3717,
+      "sha256": "c696cc8a14d7f86477ced1897599216b6b8779eca7c9ff0a9d70dc9f3a665582",
       "raw_url": "https://raw.githubusercontent.com/ardakaano/argus/main/argus/references/scoring.md"
     },
     {
@@ -937,8 +937,8 @@
     {
       "path": "argus/scripts/render_report.py",
       "role": "script",
-      "bytes": 47942,
-      "sha256": "f5bf1988407f507170205f235b31cd7fd9f6ebdb7bb94cade0b1735bf07b3268",
+      "bytes": 47823,
+      "sha256": "7ce359ec8702536e6d290e42c2f31d896808b32d42a61bc094d0ec7da8f42a5c",
       "raw_url": "https://raw.githubusercontent.com/ardakaano/argus/main/argus/scripts/render_report.py"
     }
   ],
@@ -947,6 +947,6 @@
       "en": "SKILL.md body plus references and templates, for a chat widget backed by a model you provide. Not needed for platforms that load the skill natively.",
       "tr": "SKILL.md gövdesi, referanslar ve şablonlar; sağladığın bir modelle çalışan sohbet bileşeni için. Skill'i yerel yükleyen platformlarda gerekmez."
     },
-    "approx_tokens": 12000
+    "approx_tokens": 12547
   }
 }

@@ -8,9 +8,9 @@ Give each experiment one hypothesis, one change, one number that decides it.
 - **Channel**: where it runs.
 - **Test**: smallest version that produces a real signal. Who, how many, how long.
 - **KPI**: one primary metric with a clear denominator (for example, "installs → first feedback", not "engagement").
-- **Decision gate**: the number that means *continue*, *change* or *stop*. Say it is a proposed threshold, not a forecast.
+- **Decision gate**: give the minimum exposure or number of qualified attempts required before calling a miss, then state what *continue*, *change* or *stop* means. Label thresholds as proposals, not forecasts. Underexposure means inconclusive, not failed.
 - **Budget ceiling**: if the user gave one. Never spend without approval.
-- **Within 48h**: can it start in two days? At least one experiment must.
+- **Within 48h**: can it start in two days? At least one experiment must. State the exact first move, who or what to use, and where the result is logged; do not rely on unverified tools, access or posting permissions.
 
 ## Shape of a good set of five
 
@@ -19,6 +19,10 @@ Give each experiment one hypothesis, one change, one number that decides it.
 3. **Channel test**: does the top channel produce qualified conversations? (one participation-first post or thread series.)
 4. **Activation test**: do people reach the first value moment? (onboarding variant, concierge setup.)
 5. **Willingness-to-pay test**: will anyone commit? (pre-order, paid pilot, price-page click-through, direct ask.)
+
+## Pick the signal that matches the product
+
+Use qualified replies, a demonstrated problem, first value or commitment rather than raw views, likes or impressions. For a team product, measure eligible teams and a shared first-value event, not individual signups. For a solo app, measure eligible people reaching the first usable outcome. Example: “Of the first five teams that start a pilot, how many get two teammates to contribute to the same goal?” This is a sample gate, not a forecast.
 
 ## Sample-size honesty
 
