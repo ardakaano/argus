@@ -44,7 +44,7 @@ python3 scripts/render_report.py findings.json --lang tr        # Turkish headin
 
 The HTML has inline CSS only: no scripts, no external requests, a restrictive Content-Security-Policy. It follows the system light or dark theme and prints cleanly. Every field is HTML-escaped.
 
-Channel roles: the top two promotable channels with `speed` of 3 or more are "Validate now", the next is "After checkpoint", the rest "Later". Channels with `speed` of 2 or less are "Background (slow payoff)". Channels with `promotion_allowed: false` are "Participate only"; `"unknown"` shows "Read the rules first" and also cannot take a sprint slot. In hypothesis-only mode the report adds one note that all scores are assumptions instead of tagging every row.
+Channel roles: the top two promotable channels with both `speed` and `icp_fit` of 3 or more are "Validate now", the next is "After checkpoint", the rest "Later". Promotable channels with `icp_fit` of 2 or less are "Not a customer fit"; otherwise channels with `speed` of 2 or less are "Background (slow payoff)". Channels with `promotion_allowed: false` are "Participate only"; `"unknown"` shows "Read the rules first" and also cannot take a sprint slot. In hypothesis-only mode the report adds one note that all scores are assumptions instead of tagging every row.
 
 ## Notes and warnings
 

@@ -11,6 +11,12 @@ Do live research only when the user gave you a URL (see the research gate in `SK
 - Discovery: relevant newsletters, directories, communities, integration marketplaces.
 - Access: read the community's *current* self-promotion and participation rules before proposing any post.
 
+## Research decisions, not a link dump
+
+Start with the riskiest assumption that could change the primary customer, positioning or first channel. Look for one recent instance of the target buyer describing their trigger, workaround or switching constraint, and check a plausible alternative including doing nothing. If evidence is thin or contradictory, identify the missing fact and test it before recommending spend. A product claim proves what the maker says, not that customers agree.
+
+Separate exact queries buyers make from estimated keyword volumes. For search evidence, record the language, market and relevant time window when known; never turn a global estimate into a local demand claim. Search intent can justify a small test, but cannot prove that a keyword converts.
+
 ## Evidence ledger
 
 For each claim record:

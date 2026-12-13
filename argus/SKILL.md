@@ -5,7 +5,7 @@ license: MIT
 compatibility: Live research happens only when the user supplies a product URL and web tools exist. Optional Python 3.10+ script uses only the standard library. Works in read-only conversational mode without shell access.
 metadata:
   author: Arda Kaan Özcan
-  version: "0.4.2"
+  version: "0.5.0"
 ---
 
 # Argus
@@ -44,6 +44,8 @@ Accept a URL **or** a description. A URL the user gives starts live research (se
 - Do not invent a spending cap. Say to hold the budget until a test shows signal, and mark any cap you do suggest as your own optional suggestion.
 
 ## Research gate (hard rule)
+
+After the gate passes, use normal web tools unless the user opts into tReg; then read `references/treg.md`.
 
 **Never research unless the user gave you a URL.** Research means any web search, page fetch, browsing, or call to a search or data tool. A tool connected to the user's own accounts or to the product itself (an analytics, affiliate or payments MCP, for example) is a data tool too: do not call it, with or without a URL, unless the user explicitly asks you to use that tool.
 
@@ -110,7 +112,7 @@ Before ranking anything, actively look for evidence against your leading hypothe
 Score 2-8 channels with `references/scoring.md`. List only channels you would actually consider; if the evidence supports two or three, list two or three. Do not pad.
 
 - Pick at most 3 for the sprint: validate the top two in weeks 1-2, review the results at the end of week 2 (the checkpoint), and promote #3 only if a channel showed signal.
-- The renderer applies this: the top two promotable channels with speed 3+ are "Validate now", the next is "After checkpoint". A slow channel (speed 1-2, such as SEO) never takes a weeks 1-2 slot, whatever its score.
+- The renderer applies this: the top two promotable channels with customer fit and speed both 3+ are "Validate now"; the next is "After checkpoint".
 - Do not count a channel as independent if it depends on another (referrals from your first conversations are part of channel 1).
 - In the report, venues whose rules you cannot read (directories, communities, launch sites) are "Read the rules first", not "allowed".
 - Never recommend promotional posting where promotion is prohibited. List such venues separately as "learn and help only"; they do not count toward the 3.
@@ -147,7 +149,7 @@ Fields are in `references/report-format.md`. The script validates and formats; i
 - Research happened only because the user gave a URL (`product_url` is set), or none happened.
 - Every live claim is sourced or flagged unknown; verified claims have a URL and access date.
 - Nothing fabricated: communities, metrics, rates, quotes, prices, rankings, links.
-- Recommendations fit the stage, the budget and the ICP; each sprint channel's audience was checked against the primary ICP.
+- Recommendations fit the stage and budget; each sprint channel has a specific buyer signal and an accessible first move.
 - At most 3 sprint channels, none promotional where promotion is banned or the rules are unread.
 - At least one experiment can start within 48 hours.
 - Copy follows each community's current rules.

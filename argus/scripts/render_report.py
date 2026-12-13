@@ -70,7 +70,7 @@ STRINGS = {
         "channels": "Channel ranking", "ch_cols": ("Channel", "Score /100", "Role", "Rationale", "Effort", "Rule / caveat"),
         "role_validate": "Validate now (weeks 1–2)", "role_checkpoint": "After checkpoint",
         "role_later": "Later", "role_slow": "Background (slow payoff)", "role_participate": "Participate only, no promotion",
-        "role_verify": "Read the rules first",
+        "role_verify": "Read the rules first", "role_weak": "Not a customer fit",
         "audit": "Fixes on your own pages", "assumptions": "Assumptions", "limits": "What was not checked", "budget": "Budget plan",
         "assumption": "assumption",
         "legend": "Score /100 is a weighted sum. In brackets, the seven 1–5 inputs in this order: Customer fit·Intent·Reach·Speed·Cost·Ease·Safety. A comparison aid, not a forecast.",
@@ -98,7 +98,7 @@ STRINGS = {
         "channels": "Kanal sıralaması", "ch_cols": ("Kanal", "Skor /100", "Rol", "Gerekçe", "Efor", "Kural / dikkat"),
         "role_validate": "Şimdi doğrula (hafta 1–2)", "role_checkpoint": "Kontrol noktasından sonra",
         "role_later": "Sonra", "role_slow": "Arka planda (yavaş dönüş)", "role_participate": "Sadece katıl, tanıtım yok",
-        "role_verify": "Önce kuralları oku",
+        "role_verify": "Önce kuralları oku", "role_weak": "Hedef müşteriye uygun değil",
         "audit": "Kendi sayfalarında düzeltilecekler", "assumptions": "Varsayımlar", "limits": "Kontrol edilemeyenler", "budget": "Bütçe planı",
         "assumption": "varsayım",
         "legend": "Skor /100 ağırlıklı toplamdır. Parantez içinde yedi girdi (her biri 1–5) şu sırayla: Müşteri uyumu·Niyet·Erişim·Hız·Maliyet·Kolaylık·Güvenlik. Karşılaştırma aracıdır, tahmin değildir.",
@@ -336,8 +336,8 @@ def _eligible(ranked):
 def _roles(ranked):
     """Map id(channel) -> sprint role.
 
-    Channels that forbid promotion get no sprint role; channels whose rules are unknown must be read first. Slow channels (speed <= SLOW_SPEED)
-    never take a weeks 1-2 validation slot, whatever their score.
+    Rules take precedence. Weak-fit and slow channels never take sprint slots,
+    even if their total score is high.
     """
     roles = {}
     for _, channel in ranked:
@@ -348,7 +348,9 @@ def _roles(ranked):
             roles[id(channel)] = "verify"
     fast = []
     for _, channel in _eligible(ranked):
-        if channel["scores"]["speed"] <= SLOW_SPEED:
+        if channel["scores"]["icp_fit"] <= WEAK_FIT:
+            roles[id(channel)] = "weak"
+        elif channel["scores"]["speed"] <= SLOW_SPEED:
             roles[id(channel)] = "slow"
         else:
             fast.append(channel)
@@ -414,21 +416,18 @@ def notes(data):
     out = []
     ranked = _ranked(data)
     eligible = _eligible(ranked)
-    if len(eligible) < 2:
-        out.append("Fewer than 2 channels allow promotion, so there is nothing to validate in weeks 1-2")
-    elif sum(1 for _, c in eligible if c["scores"]["speed"] > SLOW_SPEED) < 2:
-        out.append("Fewer than 2 promotable channels can show a signal within weeks (speed > 2)")
     roles = _roles(ranked)
-    for _, channel in ranked:
-        fit = channel["scores"]["icp_fit"]
-        if roles.get(id(channel)) == "validate" and fit <= WEAK_FIT:
-            out.append(f'"{channel["name"]}" has a weeks 1-2 slot but customer fit is {fit}: '
-                       "check that its audience matches your primary customer")
+    validation = [channel for _, channel in ranked if roles[id(channel)] == "validate"]
+    if len(eligible) < 2:
+        out.append("Fewer than 2 channels allow promotion; leave unused validation slots empty")
+    elif len(validation) < 2:
+        out.append("Fewer than 2 promotable channels fit the customer and can show a signal within weeks; "
+                   "leave unused validation slots empty")
     if data["research_mode"] == "live":  # offline, every rule is unknown by definition
         for channel in data.get("channels", []):
             if channel.get("promotion_allowed") == "unknown":
                 out.append(f'Promotion rules unknown for "{channel["name"]}": read them before posting there')
-        if any(c.get("basis") == "assumption" for _, c in eligible[:2]):
+        if any(c.get("basis") == "assumption" for c in validation):
             out.append("A top-two channel is scored on assumptions; verify it before committing")
     return out
 
@@ -611,7 +610,7 @@ td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}tr:last-c
 .badge.checkpoint{border-color:var(--accent);color:var(--accent)}
 .badge.slow{border-style:dashed}
 .badge.verify{border-color:var(--warn);color:var(--warn);border-style:dashed}
-.badge.participate{border-color:var(--warn);color:var(--warn)}
+.badge.participate,.badge.weak{border-color:var(--warn);color:var(--warn)}
 .badge.fast{background:var(--accent);color:var(--ink);border-color:var(--accent)}
 tr.blocked td{opacity:.75}
 .tag{color:var(--warn);font-size:12px}
@@ -731,7 +730,7 @@ def render_html(data, lang=None):
             dims = '·'.join(str(channel["scores"][k]) for k in WEIGHTS)
             tag = f'<span class="tag">[{e(t["assumption"])}]</span> ' if channel.get("basis") == "assumption" and mode == "live" else ''
             rows.append(
-                f'<tr class="{"blocked" if role in ("participate", "verify") else ""}"><td><b>{e(channel["name"])}</b></td>'
+                f'<tr class="{"blocked" if role in ("participate", "verify", "weak") else ""}"><td><b>{e(channel["name"])}</b></td>'
                 f'<td><span class="score">{points}</span><span class="bar"><i style="width:{points}%"></i></span>'
                 f'<span class="dims">{dims}</span></td>'
                 f'<td><span class="badge {role}">{e(t["role_" + role])}</span></td>'
