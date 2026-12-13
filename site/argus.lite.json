@@ -6,7 +6,7 @@
   },
   "id": "argus",
   "name": "Argus",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "license": "MIT",
   "author": {
     "name": "Arda Kaan Özcan",
@@ -790,6 +790,9 @@
   ],
   "changelog": [
     {
+      "version": "0.5.0"
+    },
+    {
       "version": "0.4.2"
     },
     {
@@ -815,8 +818,8 @@
     {
       "path": "argus/SKILL.md",
       "role": "instructions",
-      "bytes": 18822,
-      "sha256": "0e8ee1a7c9c86ce628097e22d1d450814fbf43f3665d49585e54f487e215fb06",
+      "bytes": 18931,
+      "sha256": "c4abd02666754dca15948787a6109f9d8419d312f6f6d7f3b71af4caf4bcd304",
       "raw_url": "https://raw.githubusercontent.com/ardakaano/argus/main/argus/SKILL.md"
     },
     {
@@ -925,6 +928,13 @@
       "raw_url": "https://raw.githubusercontent.com/ardakaano/argus/main/argus/references/scoring.md"
     },
     {
+      "path": "argus/references/treg.md",
+      "role": "reference",
+      "bytes": 3697,
+      "sha256": "5a201d465d827a39fe3068e321e69e53476f6635f526a9d189414cb7e03dea11",
+      "raw_url": "https://raw.githubusercontent.com/ardakaano/argus/main/argus/references/treg.md"
+    },
+    {
       "path": "argus/scripts/render_report.py",
       "role": "script",
       "bytes": 47942,
@@ -937,6 +947,6 @@
       "en": "SKILL.md body plus references and templates, for a chat widget backed by a model you provide. Not needed for platforms that load the skill natively.",
       "tr": "SKILL.md gövdesi, referanslar ve şablonlar; sağladığın bir modelle çalışan sohbet bileşeni için. Skill'i yerel yükleyen platformlarda gerekmez."
     },
-    "approx_tokens": 11041
+    "approx_tokens": 12000
   }
 }

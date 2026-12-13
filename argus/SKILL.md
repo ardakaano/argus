@@ -5,7 +5,7 @@ license: MIT
 compatibility: Live research happens only when the user supplies a product URL and web tools exist. Optional Python 3.10+ script uses only the standard library. Works in read-only conversational mode without shell access.
 metadata:
   author: Arda Kaan Özcan
-  version: "0.4.2"
+  version: "0.5.0"
 ---
 
 # Argus
@@ -44,6 +44,8 @@ Accept a URL **or** a description. A URL the user gives starts live research (se
 - Do not invent a spending cap. Say to hold the budget until a test shows signal, and mark any cap you do suggest as your own optional suggestion.
 
 ## Research gate (hard rule)
+
+After the gate passes, use normal web tools unless the user opts into tReg; then read `references/treg.md`.
 
 **Never research unless the user gave you a URL.** Research means any web search, page fetch, browsing, or call to a search or data tool. A tool connected to the user's own accounts or to the product itself (an analytics, affiliate or payments MCP, for example) is a data tool too: do not call it, with or without a URL, unless the user explicitly asks you to use that tool.
 

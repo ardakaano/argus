@@ -56,6 +56,12 @@ mkdir -p ~/.agents/skills && cp -R argus ~/.agents/skills/
 
 **Argus sen URL vermedikçe asla araştırma yapmaz.** URL yoksa arama da yok, sayfa çekme de yok; ajanının web araçları olsa bile. Açıkça **yalnızca hipotez** etiketli bir plan alırsın ve linki gönderince araştırma teklifi görürsün. Rapor oluşturucu da bunu zorunlu kılar: senin verdiğin URL olmadan canlı rapor reddedilir.
 
+### İsteğe bağlı: tReg ile araştırma
+
+`/argus https://example.com adresini Türkiye pazarı için incele. Açık kaynak araştırmasında tReg kullan.`
+
+Varsayılan yol normal web araştırması. tReg’i seçersen Argus mevcut MCP bağlantısını veya CLI’ı kullanır. Onaysız kurulum yapmaz veya ücretli çağrı yapmaz. tReg yoksa, erişimi varsa normal web araştırmasıyla devam eder. [tReg entegrasyon notları](argus/references/treg.md).
+
 ## Rapor oluşturucu (isteğe bağlı)
 
 Python 3.10+, bağımlılık yok:

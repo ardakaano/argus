@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.0
+
+- Opt-in tReg for public search, page extraction and SEO research using MCP or CLI. Normal web research remains the default and fallback; the user-supplied product URL and evidence rules still apply.
+- No automatic setup or unapproved paid calls. If an opted-in run cannot find tReg installed, it offers setup once in chat, with a disclosed maintainer affiliate URL when configured.
+
 ## 0.4.2
 
 Hardening found by fuzzing the renderer, running five fresh-agent eval scenarios against the skill, and closing two gaps in how the repo guards its own generated files.

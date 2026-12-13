@@ -8,7 +8,7 @@ In Greek myth, Argus Panoptes was the watcher with a hundred eyes, and some of t
 
 Your product needs a distribution strategy, not another launch checklist. Argus picks three channels instead of fifteen, shows its sources, and says what it could not verify.
 
-> Status: **v0.4.2**. Research is done by your agent with its own web tools, **and only when you give it a URL**. This repo has no crawler, no community-discovery API and no posting automation. The optional script only validates and renders JSON. 🇹🇷 [Türkçe README](README.tr.md)
+> Status: **v0.5.0**. Research is done by your agent with its own web tools, **and only when you give it a URL**. This repo has no crawler, no community-discovery API and no posting automation. The optional script only validates and renders JSON. 🇹🇷 [Türkçe README](README.tr.md)
 
 ## What you get
 
@@ -52,6 +52,12 @@ Then copy the inner `argus/` folder (the skill) to your agent's skills directory
 ```
 
 **Argus never researches unless you give it a URL.** No URL, no search, no fetch, even if your agent has web tools: you get a clearly labeled **hypothesis-only** plan and an offer to research once you send the link. The report renderer enforces this too: a live report without the URL you gave is rejected.
+
+### Optional: research with tReg
+
+`/argus Audit https://example.com for the US market. Use tReg for public research.`
+
+Normal web research remains the default. Opt in per run to use tReg through an existing MCP connection or CLI. Argus does not install tReg or incur research charges without approval. If tReg is unavailable, Argus continues with ordinary web research if possible. See the [tReg integration notes](argus/references/treg.md).
 
 ## Optional report renderer (markdown or a shareable HTML page)
 
